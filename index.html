@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OCP Shorts - Terovr</title>
+<meta name="description" content="OCP Shorts: a personal homelab pipeline that turns Terovr's Twitch stream highlights into YouTube Shorts.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">Terovr &middot; homelab</p>
+    <h1>OCP Shorts</h1>
+    <p class="lede">A personal automation that turns highlights from Terovr's past Twitch streams
+      into YouTube Shorts &mdash; picked, captioned and posted by a home server.</p>
+  </header>
+
+  <section>
+    <h2>What it does</h2>
+    <ol>
+      <li>Saves each finished Twitch broadcast to a local archive.</li>
+      <li>Transcribes it and finds the best moments (loudness, reactions, chat activity).</li>
+      <li>Renders vertical Shorts with word-by-word captions.</li>
+      <li>Uploads one Short a day to Terovr's own YouTube channel.</li>
+    </ol>
+    <p>All processing &mdash; speech-to-text, clip selection and titles &mdash; runs on the home
+      server with local, open-source models. No video or chat data is sent to any AI service.</p>
+  </section>
+
+  <section>
+    <h2>Who it's for</h2>
+    <p>OCP Shorts is a single-user tool. It only ever signs in to Terovr's own YouTube account
+      and is not offered to anyone else.</p>
+  </section>
+
+  <nav>
+    <a class="button" href="https://www.twitch.tv/terovr">Watch Terovr live on Twitch</a>
+    <a href="privacy.html">Privacy policy</a>
+  </nav>
+</main>
+<footer>OCP Shorts &middot; part of Terovr's homelab project</footer>
+</body>
+</html>
