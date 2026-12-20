@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OCP Homelab - Linux &amp; CloudOps project by Terovr</title>
+<meta name="description" content="A self-hosted Linux server that runs a 24/7 Twitch rerun channel, a local AI chat assistant, and a hands-off YouTube Shorts pipeline.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wide">
+  <header>
+    <p class="eyebrow">Portfolio project &middot; Linux administration &amp; CloudOps</p>
+    <h1>The OCP Homelab</h1>
+    <p class="lede">One self-built Ubuntu server that runs a 24/7 Twitch rerun channel, a local AI chat
+      assistant, and a fully automated YouTube Shorts pipeline &mdash; designed, secured, monitored and
+      documented like production infrastructure.</p>
+  </header>
+
+  <section class="stats">
+    <div><b>24/7</b><span>unattended rerun stream, self-healing</span></div>
+    <div><b>~430 h</b><span>of stream video archived &amp; transcribed locally</span></div>
+    <div><b>0</b><span>clicks per Short: picked, rendered, uploaded, verified</span></div>
+    <div><b>100%</b><span>local AI &mdash; no data sent to cloud AI services</span></div>
+  </section>
+
+  <section>
+    <h2>Architecture</h2>
+    <div class="flow">
+      <div class="node"><small>Source</small>Terovr's live Twitch streams</div>
+      <div class="arrow">&rarr;</div>
+      <div class="node"><small>Import</small>yt-dlp pulls each finished broadcast, splits by game chapter</div>
+      <div class="arrow">&rarr;</div>
+      <div class="node"><small>Archive</small>1.9 TB drive with FIFO retention + keep list</div>
+      <div class="arrow">&rarr;</div>
+      <div class="node"><small>Analyze</small>whisper.cpp transcripts, loudness, chat-activity signals</div>
+      <div class="arrow">&rarr;</div>
+      <div class="node"><small>Create</small>Local LLM rates moments; NVENC renders captioned Shorts</div>
+      <div class="arrow">&rarr;</div>
+      <div class="node"><small>Publish</small>YouTube API upload, scheduled 5 PM, verified, cleaned up</div>
+    </div>
+    <div class="flow">
+      <div class="node alt"><small>24/7 channel</small>ffmpeg NVENC rerun stream of the archive</div>
+      <div class="arrow">&harr;</div>
+      <div class="node alt"><small>Twitch bot</small>Raids Terovr on go-live, pauses reruns, resumes after</div>
+      <div class="arrow">&harr;</div>
+      <div class="node alt"><small>OCP AI</small>Ollama-powered chat persona with long-term memory</div>
+      <div class="arrow">&harr;</div>
+      <div class="node alt"><small>Ops</small>Watchdog, Discord alerts, daily reports, backups</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What it does</h2>
+    <div class="cards">
+      <article>
+        <h3>Self-healing 24/7 stream</h3>
+        <p>A systemd-managed ffmpeg pipeline streams the VOD archive to Twitch around the clock using
+          the GPU's hardware encoder. The channel's title and category follow whichever game is playing.</p>
+      </article>
+      <article>
+        <h3>Automatic live hand-off</h3>
+        <p>When Terovr goes live, the bot raids the live channel, stops the reruns and pauses monitoring;
+          when the stream ends it restarts the reruns and posts a stream debrief to Discord.</p>
+      </article>
+      <article>
+        <h3>Local AI chat assistant</h3>
+        <p>&ldquo;OCP&rdquo; answers chat questions through a self-hosted LLM (Ollama) with a SQLite memory
+          service, rate limits, link filtering and moderation guardrails.</p>
+      </article>
+      <article>
+        <h3>Hands-off YouTube Shorts</h3>
+        <p>Finds the best moments in past streams, renders vertical Shorts with word-by-word captions,
+          uploads one a day on a schedule, confirms processing, then deletes the local copy.</p>
+      </article>
+      <article>
+        <h3>Learns what works</h3>
+        <p>A daily stats pull feeds a lightweight scoring model (log-scaled views, shrinkage toward the
+          average) that nudges which clips go first and which title styles to use &mdash; plain arithmetic,
+          no extra GPU load.</p>
+      </article>
+      <article>
+        <h3>Storage lifecycle</h3>
+        <p>New streams import automatically. When free space drops below a 100 GB floor, the oldest
+          already-processed VODs are retired first, never protected ones, with a Discord notice.</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>How it's run</h2>
+    <div class="cards">
+      <article>
+        <h3>Least privilege</h3>
+        <p>Every job is its own systemd unit and, where it holds credentials, its own system user.
+          Units use ProtectSystem=strict, read-only bind mounts, memory caps and address-family limits.
+          Secrets live only in root-only or service-only files and are never logged or committed.</p>
+      </article>
+      <article>
+        <h3>Resource-aware</h3>
+        <p>Batch work runs at idle CPU and I/O priority under cgroup memory limits, so the live stream
+          holds 30 fps and AI replies stay under a second while transcription runs in the background.</p>
+      </article>
+      <article>
+        <h3>Monitoring &amp; alerting</h3>
+        <p>A watchdog alerts on state changes only (down, recovered, low disk) and sends one daily summary
+          covering the stream, disk space and pipeline progress.</p>
+      </article>
+      <article>
+        <h3>Tested before it's trusted</h3>
+        <p>Every change is tested offline against fake APIs and webhook receivers, and destructive jobs get
+          read-only &ldquo;plan&rdquo; modes, before deployment. Backups are restore-tested.</p>
+      </article>
+      <article>
+        <h3>Repeatable deploys</h3>
+        <p>Changes ship as reviewed, idempotent deploy scripts: back up, install by atomic rename, verify by
+          checksum, check service health. Running scripts are never overwritten in place.</p>
+      </article>
+      <article>
+        <h3>Documented</h3>
+        <p>Everything is version-controlled with a change log (including root causes and lessons learned)
+          and a skill log, the way an operations team would keep a runbook.</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Skills demonstrated</h2>
+    <ul class="tags">
+      <li>Ubuntu Server</li><li>systemd units, timers &amp; sandboxing</li><li>Bash</li><li>Python</li>
+      <li>ffmpeg / NVENC / NVDEC</li><li>NVIDIA drivers &amp; Secure Boot (MOK)</li><li>LVM &amp; ext4</li>
+      <li>cgroups &amp; scheduling priorities</li><li>Linux users, groups &amp; setgid dirs</li><li>polkit</li>
+      <li>OAuth 2.0 + PKCE</li><li>Twitch Helix API</li><li>YouTube Data API</li><li>Google Cloud</li>
+      <li>Webhooks &amp; alerting</li><li>Ollama / local LLMs</li><li>whisper.cpp (built from source)</li>
+      <li>SQLite</li><li>Backup &amp; restore testing</li><li>Root-cause analysis with journalctl</li>
+      <li>Git &amp; documentation</li><li>GitHub Pages</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Hardware</h2>
+    <p>A repurposed desktop: Intel Core i7-7700, 32 GB RAM, NVIDIA GTX 1060 3 GB, plus a 2 TB media drive.
+      The constraint was the point &mdash; everything had to fit on modest hardware without cloud spend.</p>
+  </section>
+
+  <nav>
+    <a class="button" href="https://www.twitch.tv/terovr">Watch Terovr on Twitch</a>
+    <a href="index.html">OCP Shorts</a>
+    <a href="privacy.html">Privacy policy</a>
+  </nav>
+</main>
+<footer class="wide">Built and operated by Terovr &middot; homelab project</footer>
+</body>
+</html>

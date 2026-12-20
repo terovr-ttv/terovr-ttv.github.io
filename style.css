@@ -51,3 +51,26 @@ footer {
   font-size: 14px;
   border-top: 1px solid var(--panel);
 }
+
+/* --- portfolio page --- */
+main.wide, footer.wide { max-width: 960px; }
+h3 { margin: 0 0 6px; font-size: 17px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.stats div { background: var(--panel); border-radius: 10px; padding: 16px; }
+.stats b { display: block; font-size: 30px; color: var(--accent-soft); }
+.stats span { color: var(--muted); font-size: 14px; }
+.flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin: 12px 0; }
+.node {
+  flex: 1 1 130px; background: var(--panel); border: 1px solid #2a2a36; border-top: 3px solid var(--accent);
+  border-radius: 8px; padding: 10px 12px; font-size: 14px;
+}
+.node.alt { border-top-color: #4fb0a5; }
+.node small { display: block; color: var(--accent-soft); text-transform: uppercase; letter-spacing: .06em; font-size: 11px; }
+.node.alt small { color: #7fd3c9; }
+.arrow { align-self: center; color: var(--muted); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.cards article { background: var(--panel); border-radius: 10px; padding: 16px; }
+.cards p { margin: 0; color: #cfcfda; font-size: 15px; }
+.tags { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.tags li { margin: 0; background: #241a3a; color: var(--accent-soft); border-radius: 999px; padding: 4px 12px; font-size: 14px; }
+@media (max-width: 640px) { .arrow { display: none; } }
