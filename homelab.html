@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OCP Homelab - Linux &amp; CloudOps project by Terovr</title>
-<meta name="description" content="A self-hosted Linux server that runs a 24/7 Twitch rerun channel, a local AI chat assistant, and a hands-off YouTube Shorts pipeline.">
+<meta name="description" content="A self-hosted Linux server that runs a 24/7 Twitch rerun channel, a local AI chat assistant, and a hands-off YouTube pipeline that edits, A/B tests and publishes Shorts and monthly compilations.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,14 +13,14 @@
     <p class="eyebrow">Portfolio project &middot; Linux administration &amp; CloudOps</p>
     <h1>The OCP Homelab</h1>
     <p class="lede">One self-built Ubuntu server that runs a 24/7 Twitch rerun channel, a local AI chat
-      assistant, and a fully automated YouTube Shorts pipeline &mdash; designed, secured, monitored and
-      documented like production infrastructure.</p>
+      assistant, and a fully automated YouTube pipeline that edits, A/B tests and publishes its own videos &mdash;
+      designed, secured, monitored and documented like production infrastructure.</p>
   </header>
 
   <section class="stats">
     <div><b>24/7</b><span>unattended rerun stream, self-healing</span></div>
     <div><b>~430 h</b><span>of stream video archived &amp; transcribed locally</span></div>
-    <div><b>0</b><span>clicks per Short: picked, rendered, uploaded, verified</span></div>
+    <div><b>0</b><span>clicks per video: picked, edited, uploaded, verified</span></div>
     <div><b>100%</b><span>local AI &mdash; no data sent to cloud AI services</span></div>
   </section>
 
@@ -35,9 +35,9 @@
       <div class="arrow">&rarr;</div>
       <div class="node"><small>Analyze</small>whisper.cpp transcripts, loudness, chat-activity signals</div>
       <div class="arrow">&rarr;</div>
-      <div class="node"><small>Create</small>Local LLM rates moments; NVENC renders captioned Shorts</div>
+      <div class="node"><small>Create</small>Local LLM rates &amp; titles moments; NVENC edits Shorts</div>
       <div class="arrow">&rarr;</div>
-      <div class="node"><small>Publish</small>YouTube API upload, scheduled 5 PM, verified, cleaned up</div>
+      <div class="node"><small>Publish</small>2 Shorts/day + monthly compilation, verified</div>
     </div>
     <div class="flow">
       <div class="node alt"><small>24/7 channel</small>ffmpeg NVENC rerun stream of the archive</div>
@@ -56,7 +56,8 @@
       <article>
         <h3>Self-healing 24/7 stream</h3>
         <p>A systemd-managed ffmpeg pipeline streams the VOD archive to Twitch around the clock using
-          the GPU's hardware encoder. The channel's title and category follow whichever game is playing.</p>
+          the GPU's hardware encoder, playing each game's streams in order. The title follows whichever game is
+          playing while the category stays in Always On, and it recovers on its own from Twitch's 48-hour cut.</p>
       </article>
       <article>
         <h3>Automatic live hand-off</h3>
@@ -70,14 +71,26 @@
       </article>
       <article>
         <h3>Hands-off YouTube Shorts</h3>
-        <p>Finds the best moments in past streams, renders vertical Shorts with word-by-word captions,
-          uploads one a day on a schedule, confirms processing, then deletes the local copy.</p>
+        <p>Finds the best moments in past streams and edits them like a person would: jump cuts that remove
+          dead air, punch-in zooms on the loudest reactions, word-by-word captions, and a facecam
+          picture-in-picture layout that checks the camera is actually on screen. Two go out a day.</p>
       </article>
       <article>
         <h3>Learns what works</h3>
-        <p>A daily stats pull feeds a lightweight scoring model (log-scaled views, shrinkage toward the
-          average) that nudges which clips go first and which title styles to use &mdash; plain arithmetic,
-          no extra GPU load.</p>
+        <p>The AI writes five titles per clip; a scorer trained on the channel's 1,000+ past Shorts picks the
+          one most like its hits, grounded in what was actually said. Daily stats nudge which clips go first,
+          and a Discord alert flags any Short that breaks out.</p>
+      </article>
+      <article>
+        <h3>A/B tests itself</h3>
+        <p>Layout (facecam vs classic) and edit style (14-second peak cut vs jump-cut edit) are run as fair,
+          deterministic A/B tests: strict alternation until each side has enough data, then the winner gets
+          3 of every 4 videos while the other keeps being tested.</p>
+      </article>
+      <article>
+        <h3>Monthly compilation</h3>
+        <p>On the 1st, the month's best moments become a ~10-minute 16:9 video with intro and outro cards,
+          on-screen labels and YouTube chapters &mdash; built, scheduled and announced without a click.</p>
       </article>
       <article>
         <h3>Storage lifecycle</h3>
@@ -117,6 +130,12 @@
           checksum, check service health. Running scripts are never overwritten in place.</p>
       </article>
       <article>
+        <h3>Incident response</h3>
+        <p>When a model change produced copied titles, the batch was pulled from the upload queue four
+          minutes before it went out, root-caused, fixed at the source and guarded against &mdash; then written
+          up. Bulk changes (like re-keying 62 archive files) get dependency maps, dry runs and undo logs.</p>
+      </article>
+      <article>
         <h3>Documented</h3>
         <p>Everything is version-controlled with a change log (including root causes and lessons learned)
           and a skill log, the way an operations team would keep a runbook.</p>
@@ -133,7 +152,8 @@
       <li>OAuth 2.0 + PKCE</li><li>Twitch Helix API</li><li>YouTube Data API</li><li>Google Cloud</li>
       <li>Webhooks &amp; alerting</li><li>Ollama / local LLMs</li><li>whisper.cpp (built from source)</li>
       <li>SQLite</li><li>Backup &amp; restore testing</li><li>Root-cause analysis with journalctl</li>
-      <li>Git &amp; documentation</li><li>GitHub Pages</li>
+      <li>A/B testing</li><li>ffmpeg filtergraphs (cuts, zooms, overlays)</li><li>Incident response</li>
+      <li>Safe data migrations</li><li>Locale-safe sorting (LC_ALL=C)</li><li>Git &amp; documentation</li><li>GitHub Pages</li>
     </ul>
   </section>
 
